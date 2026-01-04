@@ -1,0 +1,109 @@
+#regex-find-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+  font-family: "Space Grotesk", "Avenir Next", "Trebuchet MS", sans-serif;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms ease, visibility 160ms ease;
+}
+
+#regex-find-overlay.regex-find-open {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+.regex-find-panel {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #f5f2ea, #f0f7ff);
+  border: 1px solid rgba(20, 30, 60, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(10, 20, 40, 0.18);
+  padding: 12px;
+  min-width: 320px;
+  pointer-events: auto;
+}
+
+.regex-find-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.regex-find-input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(20, 30, 60, 0.2);
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  color: #1f2a3d;
+}
+
+.regex-find-toggle {
+  border: 1px solid rgba(20, 30, 60, 0.25);
+  background: #fff;
+  color: #1f2a3d;
+  border-radius: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 36px;
+}
+
+.regex-find-toggle.regex-find-toggle-on {
+  background: #1f2a3d;
+  color: #fff;
+}
+
+.regex-find-btn {
+  border: none;
+  background: #1f2a3d;
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.regex-find-btn:hover {
+  background: #32415f;
+}
+
+.regex-find-meta {
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #2c3650;
+}
+
+.regex-find-error {
+  color: #b3261e;
+  margin-left: auto;
+  text-align: right;
+}
+
+.regex-find-highlight {
+  background: #ffe08a;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+.regex-find-active {
+  background: #ff9b6a;
+  box-shadow: 0 0 0 2px rgba(255, 155, 106, 0.5);
+}
+
+@media (max-width: 600px) {
+  .regex-find-panel {
+    right: 10px;
+    left: 10px;
+    min-width: unset;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Regex Find on Page",
+  "version": "1.0.0",
+  "description": "Search the current page using regular expressions.",
+  "permissions": ["activeTab"],
+  "commands": {
+    "toggle-regex-find": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+F",
+        "mac": "Command+Shift+F"
+      },
+      "description": "Open regex find on page"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
